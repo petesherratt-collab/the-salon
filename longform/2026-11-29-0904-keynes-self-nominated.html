@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Salon — John Maynard Keynes: The year 2030 is nearly here. The machines have arrived roughly on schedule, and we are not using them to buy ourselves leisure.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [data-theme="parchment"] {
+    --ink: #1a1510; --parchment: #f7f2e8; --cream: #fdfaf4;
+    --gold: #b8924a; --gold-light: #d4aa6a; --crimson: #8b1a1a;
+    --rule: #d6c9a8; --body-text: #2c2418; --header-bg: #1a1510;
+    --muted: #9a8870; --aged: #e8dfc8; --amber: #b8924a;
+  }
+  [data-theme="medici"] {
+    --ink: #f0e6d0; --parchment: #1a0a06; --cream: #2a1208;
+    --gold: #c9962a; --gold-light: #e8b84b; --crimson: #c0362a;
+    --rule: #5a2a18; --body-text: #e8d8b8; --header-bg: #0e0502;
+    --muted: #c8a870; --aged: #3a1a0a; --amber: #c9962a;
+  }
+  [data-theme="medici"] body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cdefs%3E%3CradialGradient id='b' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.03'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0.12'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='60' height='60' fill='none'/%3E%3Cellipse cx='30' cy='30' rx='18' ry='18' fill='url(%23b)'/%3E%3C/svg%3E");
+    background-size:60px 60px;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--parchment); color: var(--ink); font-family: 'Cormorant Garamond', serif; font-size: 18px; transition: background 0.4s, color 0.4s; }
+
+  .site-header { background: var(--header-bg); color: var(--ink); text-align: center; padding: 1.5rem 2rem 0; border-bottom: 3px solid var(--gold); position: relative; z-index: 10; }
+  .masthead-controls { position: absolute; top: 1rem; right: 1.5rem; display: flex; gap: 0.5rem; }
+  .theme-btn { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.4); font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 0.15em; padding: 0.3rem 0.7rem; cursor: pointer; text-transform: uppercase; transition: all 0.2s; }
+  .theme-btn:hover, .theme-btn.active { border-color: var(--gold); color: var(--gold); }
+  .masthead-rule { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 1rem; opacity: 0.6; }
+  .masthead-title { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; letter-spacing: 0.15em; color: var(--gold-light); margin-bottom: 0.3rem; }
+  .masthead-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 1rem; }
+
+  .site-nav { display: flex; justify-content: center; align-items: center; gap: 2rem; padding: 0.8rem 2rem; background: var(--header-bg); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
+  .site-nav a { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: all 0.2s; }
+  .site-nav a:hover { color: var(--gold-light); }
+  .site-nav a.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+  .site-nav .nav-divider { width: 1px; height: 0.9rem; background: var(--rule); opacity: 0.4; }
+
+  .episode-wrap { max-width: 720px; margin: 0 auto; padding: 4rem 2rem 6rem; position: relative; z-index: 1; }
+
+  .episode-header { border-bottom: 2px solid var(--gold); padding-bottom: 2rem; margin-bottom: 3rem; display: flex; gap: 2rem; align-items: flex-start; }
+  .portrait-oval { width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 2px solid var(--amber); flex-shrink: 0; margin-top: 0.3rem; }
+  .portrait-oval img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .portrait-placeholder { background: var(--aged); }
+  .episode-meta { flex: 1; }
+  .episode-eyebrow { font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.7rem; display: block; }
+  .episode-title { font-family: 'IM Fell English', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.25; color: var(--ink); margin-bottom: 0.5rem; }
+  .episode-byline { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; font-style: italic; color: var(--muted); }
+
+  .episode-body { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.9; color: var(--body-text); }
+  .episode-body p { margin-bottom: 1.5rem; }
+  .episode-body p.drop-cap::first-letter { font-family: 'IM Fell English', serif; font-size: 4.2em; float: left; line-height: 0.75; margin: 0.1em 0.1em 0 0; color: var(--amber); }
+  .section-head { display: block; font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); margin: 2.8rem 0 1rem; }
+  .principle-head { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--gold-light); margin: 1.8rem 0 0.5rem; }
+
+  .episode-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-label { font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-style: italic; }
+  .footer-link { font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.5rem 1.2rem; border: 1px solid var(--rule); color: var(--muted); text-decoration: none; transition: all 0.2s; }
+  .footer-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  footer { text-align: center; padding: 2rem; font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); opacity: 0.5; border-top: 1px solid var(--rule); position: relative; z-index: 1; }
+
+  @media (max-width: 640px) {
+    .episode-wrap { padding: 2rem 1rem 4rem; }
+    .episode-header { flex-direction: column; }
+    .site-nav { flex-wrap: wrap; gap: 0.6rem 1.2rem; padding: 0.8rem 1rem; }
+    .site-nav .nav-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="masthead-controls">
+    <button class="theme-btn" data-t="parchment">Parchment</button>
+    <button class="theme-btn" data-t="medici">Medici</button>
+  </div>
+  <hr class="masthead-rule">
+  <h1 class="masthead-title">The Salon</h1>
+  <p class="masthead-subtitle">Voices across time</p>
+</header>
+
+<nav class="site-nav">
+  <a href="../index.html">The Salon</a>
+  <span class="nav-divider"></span>
+  <a href="../salon-index.html">The Judgement</a>
+  <span class="nav-divider"></span>
+  <a href="../voices.html">The Voices</a>
+  <span class="nav-divider"></span>
+  <a href="../longform.html">The Long Form</a>
+  <span class="nav-divider"></span>
+  <a href="index.html" class="active">The Archive</a>
+</nav>
+
+<article class="episode-wrap">
+  <div class="episode-header">
+    <div class="portrait-oval"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/John_Maynard_Keynes_%281929%29.jpg/330px-John_Maynard_Keynes_%281929%29.jpg" alt="John Maynard Keynes" /></div>
+    <div class="episode-meta">
+      <span class="episode-eyebrow">The Salon — Long Form · Economy &amp; State</span>
+      <h1 class="episode-title">The year 2030 is nearly here. The machines have arrived roughly on schedule, and we are not using them to buy ourselves leisure.</h1>
+      <div class="episode-byline">John Maynard Keynes · 29 November 2026</div>
+    </div>
+  </div>
+
+  <div class="episode-body">
+<p class="drop-cap">I made a prophecy in 1930, and in four years' time the bill falls due. I find I am less embarrassed by it than my critics would like. In a lecture I gave in Madrid that summer, while the world was sliding into the worst slump in modern memory, I predicted that a century of compound interest and technical progress would leave the progressive nations between four and eight times richer. I also said the economic problem, the struggle for subsistence that had governed mankind since the Garden, would by then be solved or within sight of solution. My grandchildren, had I been granted any, would work perhaps fifteen hours a week, and the great question before them would be how to occupy their leisure wisely, agreeably and well.</p>
+<p>On the arithmetic I was, if anything, too modest. On the leisure I was wrong, or so the clever young men tell me. The average Briton or American works roughly as many hours as in 1960. The most prosperous professionals work the most of all. And now, at the very moment when engineers in California say they have built machines that can draft a contract, diagnose a tumour and write a passable sonnet, the dominant public mood is not relief but dread. We have reached the threshold of my promised land, and we are afraid to cross it.</p>
+<p>I do not think the prophecy failed. I think we have failed the prophecy. The difference is the subject of this essay.</p>
+<p>---</p>
+<p>Let me first state what I actually said, since it is more often quoted than read. I did not say that technical progress would of itself deliver leisure. I warned that we were "being afflicted with a new disease", technological unemployment, "due to our discovery of means of economising the use of labour outrunning the pace at which we can find new uses for labour." I called it a temporary phase of maladjustment. I also distinguished between two classes of human need. Absolute needs are those we feel whatever our neighbours possess. Relative needs are those we feel only because their satisfaction lifts us above our fellows. The first kind can be satisfied. The second, I said plainly, "may indeed be insatiable."</p>
+<p>So the Madrid lecture already holds the two problems that now bear down on you. The first is a problem of effective demand: what happens to purchasing power when labour is no longer needed to produce? The second is a problem of the soul: what happens to a civilisation that has organised its whole moral life around acquisition, once acquisition is no longer necessary? Your commentators treat the first as a matter for economists and the second as a matter for clergymen, if they treat the second at all. I hold that they are the same problem, and that neither yields to market forces left alone.</p>
+<p>---</p>
+<p>Take effective demand first, because that is the part in which I have a professional competence and the dentists' modesty I once recommended to my profession permits me to speak.</p>
+<p>A machine does not buy anything. It does not take its family to the seaside, refurbish its kitchen or stand a round at the pub. When a firm replaces a thousand clerks with software, it saves their wages, and the saving becomes profit. The profit goes to shareholders, and in the present case those shareholders are concentrated to a degree that would have startled even the robber barons. These people already possess more than they can consume, so their propensity to consume out of each additional pound is very low. What they do not spend, they save. A community in which saving persistently outruns the inducement to invest is a community heading for a slump, however marvellous its technology.</p>
+<p>This is the oldest error in economics, and I spent the better part of my life fighting it. The Treasury View of the 1920s held that supply creates its own demand, that the public works I recommended would merely "crowd out" private enterprise, and that the remedy for unemployment was patience and lower wages. I have heard the same doctrine in new clothes these past several years. Displaced workers, I am told, will find new uses for their labour, just as the weavers did. Perhaps. The weavers' grandchildren did find new work, but the weavers themselves often did not. Meanwhile the transition was managed, so far as it was managed at all, by the workhouse and the emigrant ship. "In the long run" is a fine phrase for a lecture hall. It is a contemptible one for a policy.</p>
+<p>Notice also something curious about the present conjuncture. At the moment, the machines are not destroying aggregate demand. They are propping it up. The great construction of data centres, and the colossal outlay on chips and power stations and cooling systems, is the largest private investment programme seen in peacetime for generations. In the arithmetic of the national accounts it does exactly what I once said the digging and refilling of holes in the ground would do, and at considerably greater cost. It employs electricians, steelworkers and lawyers. It sustains incomes. Whether the eventual returns justify it is, for the moment, beside the point. The animal spirits are up, and while they remain up the multiplier does its work.</p>
+<p>But I have watched animal spirits before. I watched them in 1929, and I have lost money to them myself, more than once. Investment of this kind depends on conventional expectations, and conventional expectations are a beauty contest. Each investor is guessing not what the machines will earn but what the average investor believes the average investor believes they will earn. Such a structure is stable only until it is not. When the mood turns, and it will turn, you will face the double blow I most fear. The investment spending that propped up demand will collapse just as the labour-saving it financed begins to bite. Your governments should be preparing now for that day, not congratulating themselves on the boom.</p>
+<p>---</p>
+<p>Here, though, I must part company with my own disciples, or at least with the hydraulic Keynesians who reduced my thought to a set of levers. Managing demand is necessary, but it is not sufficient. If the State merely borrows and spends to keep everyone employed at tasks the machines could do better, it has bought full employment at the price of the leisure that technical progress offered. That is a poor bargain. It is the hole-digging again, with nobody left any freer.</p>
+<p>The true question is distribution, of income and of time. If the machines can produce what we need with half the labour, there are only two ways to go. Either half of us work full time while the other half are idle and poor, or all of us work half the time and are comfortable. The market left to itself chooses the first, because no individual employer gains by shortening hours unilaterally, and no individual worker can bargain for leisure against the threat of being replaced. The second requires collective decision. It is precisely the kind of thing I meant when I said that the important tasks of the State are those that no individual is in a position to perform.</p>
+<p>You have done this before, which is why I say it can be done. The eight-hour day was not a gift of the market. Nor were the weekend, the paid holiday or the abolition of child labour. Each was imposed by legislation or won by combination, and each was denounced at the time as ruinous to industry. None of them ruined anything. A legislated, staged reduction of the standard working week, so that the gains of automation are taken partly in hours and not wholly in profits, seems to me the most obvious policy of the age and the least discussed.</p>
+<p>Then there is ownership. In *The General Theory* I looked forward to the "euthanasia of the rentier", the gradual disappearance of the functionless investor who draws a return merely because capital is scarce. I expected that capital would become so abundant that its scarcity value would vanish. What I did not foresee was a new and peculiar scarcity: the scarcity of computing power, of the data on which the machines are trained, and of the legal monopolies protecting both. A handful of enterprises now stand where the landlords stood in Ricardo's England, collecting a rent that arises from position rather than effort. The rent itself is not the scandal. Rents arise wherever scarcity does. The scandal is that it goes to the few, when the knowledge it rests on is the accumulated inheritance of the many. The machines learned from the written record of the whole human race. It would be no more than justice if the whole human race held a share in the dividend: a national endowment, a public stake, call it what you like. I should prefer something like that to a dole. A dole stigmatises, while a dividend dignifies.</p>
+<p>---</p>
+<p>Now I come to the harder part, where economics runs out and something older must take over.</p>
+<p>Suppose all this were done. Demand is managed, hours are shortened, the dividend is shared. You would then confront the problem I named in Madrid and which no amount of fiscal ingenuity can solve. "For the first time since his creation," I wrote, "man will be faced with his real, his permanent problem — how to use his freedom from pressing economic cares." I feared we would not be ready for it, that we had been "trained too long to strive and not to enjoy." The evidence suggests my fear was justified.</p>
+<p>Consider the fact that most confounds my prediction. It is the rich, not the poor, who now work the longest hours. In my day a gentleman did not work, or affected not to, and Veblen could mock the leisure class for its conspicuous idleness. Today the conspicuousness has been inverted. Overwork has become the badge of status, and the banker at his desk at midnight displays his indispensability as the Edwardian displayed his idleness. This is relative need in its purest form. Leisure has lost its value because everyone could have it, and the competition has moved to the one field that remains scarce: being needed.</p>
+<p>The machines threaten precisely this. They threaten not our subsistence but our sense of being necessary, and I suspect this explains the peculiar quality of the present anxiety. A clerk fears for his wages, and that fear is old and honest. The barrister, the professor and the journalist fear something stranger: that the thing they believed made them distinctive can be done more cheaply by an engine. They are being forced, a little ahead of schedule, to ask what they are for. Most of them have no answer, because the civilisation that formed them never thought it needed one.</p>
+<p>My friends in Bloomsbury had an answer, and I have never abandoned it. G. E. Moore taught us that the things of supreme value are states of mind: the pleasures of human intercourse and the enjoyment of beautiful objects. These are not means to anything. They are ends, and they are what the whole apparatus of production exists to serve. We were thought frivolous for saying so, and perhaps we were frivolous in the manner of our saying it. But the proposition was correct. An economy is a machine for producing the conditions of a good life. When it becomes a machine for producing the need to keep the machine running, it has gone mad.</p>
+<p>I once said that for a little longer we must pretend that "fair is foul and foul is fair; for foul is useful and fair is not", that avarice and usury and precaution must remain our gods while the work of accumulation went on. That period is ending, or could end if we chose. The engines your engineers have built are the fulfilment of the compound interest I described. They are the means by which the economic problem might at last be relegated to the back seat, where it belongs. Whether it is so relegated depends on no technical question at all. It depends on whether you can recover the art of living, which you neglected through a hundred years of necessity.</p>
+<p>---</p>
+<p>I am told that I was an optimist, and I accept the charge. My optimism, though, was always conditional. I said the economic problem would be solved "assuming no important wars and no important increase in population", and I stipulated that we must have the sense to manage our affairs. The war came, and the population grew, and still the arithmetic held. What remains uncertain is the condition I could least guarantee, which is good sense.</p>
+<p>So I leave my grandchildren, the ones I never had and the millions I acquired by publication, with a revised version of my old counsel. Do not fear the machine. Fear instead a society that cannot imagine any use for human beings except employment, and cannot imagine any use for wealth except more of it.</p>
+<p>The machines have done their part. It remains for us to discover whether we deserved them.</p>
+  </div>
+
+  <div class="episode-footer">
+    <span class="footer-label">The Salon · Long Form</span>
+    <a href="index.html" class="footer-link">← All episodes</a>
+  </div>
+</article>
+
+<footer>The Salon · Long Form · John Maynard Keynes · 29 November 2026</footer>
+
+<script>
+  const themeBtns = document.querySelectorAll('.theme-btn');
+  const savedTheme = localStorage.getItem('salon-theme') || 'parchment';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  themeBtns.forEach(b => b.classList.toggle('active', b.dataset.t === savedTheme));
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', btn.dataset.t);
+      themeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      localStorage.setItem('salon-theme', btn.dataset.t);
+    });
+  });
+</script>
+</body>
+</html>
